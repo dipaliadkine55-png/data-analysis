@@ -1,0 +1,28 @@
+import numpy as np
+import pandas as pd
+
+# 1. Sample raw dataset
+data = {
+    "student_id": [101, 102, 103, 103, 104, 105],
+    "track": ["Web Dev", "Data Science", "Data Science", "Data Science", "Web Dev", "AI"],
+    "score": [88.0, 92.0, np.nan, np.nan, 76.0, 95.0],
+}
+df = pd.DataFrame(data)
+
+# 2. Remove exact duplicate rows
+df_clean = df.drop_duplicates().copy()
+
+# 3. Impute missing 'score' values using the median (robust to outliers)
+median_score = df_clean["score"].median()
+df_clean["score"] = df_clean["score"].fillna(median_score)
+
+# 4. Generate summary statistics
+summary = {
+    "total_students": len(df_clean),
+    "mean_score": round(df_clean["score"].mean(), 2),
+    "median_score": median_score,
+    "std_dev": round(df_clean["score"].std(), 2),
+}
+
+print("Cleaned DataFrame:\n", df_clean)
+print("\nSummary Metrics:", summary)
